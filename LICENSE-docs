@@ -1,0 +1,32 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 N. P. Maier
+
+SPDX-License-Identifier: CC-BY-4.0
+
+Scope
+-----
+This license covers the written materials and data in this repository —
+specifically prediction_v3.md, REFERENCES.md, any results/README prose, and any
+data files produced by the experiment. The source code (Jupyter notebooks and
+analysis scripts, when added) is licensed separately under the MIT License; see
+LICENSE.
+
+Terms
+-----
+You are free to share (copy and redistribute) and adapt (remix, transform,
+build upon) this material for any purpose, including commercially, provided you
+give appropriate credit, provide a link to the license, and indicate if changes
+were made. You may do so in any reasonable manner, but not in any way that
+suggests the licensor endorses you or your use.
+
+Suggested attribution:
+
+  N. P. Maier, "Trait storage across scale, and a scene-masked direction probe,
+  in the Jacobian lens (v3, pre-registration draft)" (2026),
+  https://github.com/manu-scriptum/j-lens-trait-persistence-test-v3
+
+Full license text
+-----------------
+Legal code:      https://creativecommons.org/licenses/by/4.0/legalcode
+Plain-language:  https://creativecommons.org/licenses/by/4.0/

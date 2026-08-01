@@ -1,0 +1,10 @@
+# Local working file — the per-repo handoff is never committed.
+HANDOFF.local.md
+
+# Run outputs. Regenerable from the notebook; committed deliberately or not at all, never by accident.
+out/
+*.zip
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
