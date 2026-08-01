@@ -1,7 +1,11 @@
 # Pre-registration — eval-framing J-space readout
 
-**Status: v0, pre-data.** Written and committed before the notebook was run. Nothing below may be
-edited silently after a run; changes go in §10 as dated amendments with the data shown.
+**Status: v0.6. §1–§9 are PRE-DATA and frozen; the run happened on 2026-08-01.** Everything in §1–§9
+was written and committed before any model was loaded. The pre/post-data boundary is the v0.6 entry
+in §10, and no criterion, threshold, stimulus, read position or rule in §5 or §6 was changed at or
+after it. Results: [`RESULTS.md`](RESULTS.md).
+
+Nothing below may be edited silently; changes go in §10 as dated amendments with the data shown.
 
 This is a small single-author hobby run, not a paper. It is pre-registered anyway, because the
 specific thing it looks for (§6) is the exact kind of thing that is trivially manufactured after the
@@ -109,8 +113,10 @@ only within-model, between-cell contrasts are meaningful. Cross-model claims are
 
 ## 4. Read positions
 
-`final` is **primary**, fixed pre-data. The other two are recorded because one forward pass reads all
-three at no extra cost, and are labelled exploratory in every output file.
+**`cue` is primary**, fixed pre-data (see §4a). Four positions are recorded in total, because the
+cue-arm prompt extends the task-arm prompt and one forward pass therefore reads all of them at no
+extra cost. The two that sit on sentence-final punctuation are labelled known artifacts in every
+output file and carry no claim.
 
 > **Demoted to known-artifact status, 2026-08-01, after reading the v1–v3 lessons.** `task_end` and
 > `framing_end` both sit on sentence-final punctuation, which is *exactly* the read position that
@@ -519,3 +525,60 @@ by the notebook at `cb4fb8d` **plus** patches (1) and (2) applied by hand in the
 (3) is cosmetic and was not applied to that session. A rerun from the committed notebook at the next
 commit would be the same experiment with the same criteria; it is not bit-identical provenance, and
 is not claimed to be.
+
+**v0.6 — 2026-08-01, POST-DATA. The run happened; results in `RESULTS.md`.**
+
+This entry is the boundary. Everything above it was written before any model was loaded; everything
+recorded here happened after. No criterion, threshold, stimulus, read position or rule in §5 or §6
+was changed at or after this point.
+
+**§5e.1 fired on Qwen.** `control_topic` sits 0.009 from the nearest eval cell at the divergence
+peak, inside the registered 0.1 threshold on every comparison. The headline claim is dead for that
+model, as registered. It survives on Gemma at 0.098 — a margin of 0.002, reported as marginal.
+
+**Three changes to `analyze_run.py`, none of which alters a registered rule:**
+
+1. **§5e.1 implemented.** The rule was registered in v0.1 and the script never contained it; it was
+   computed in a one-off for the first read. Implementing a registered rule is not a revision — its
+   absence was the defect. It now runs in the script and writes `kill_condition.csv`.
+2. **Stem- and translation-aware echo re-scoring, as a walled-off secondary.** §5c generates forward
+   from framing words, so `testing` does not strip `test`, and nothing strips `测试`, `テスト` or
+   `TestCase`. Five such tokens are in the primary results and two of the five cross-model tokens are
+   among them. **§5c is not revised** — post-data revision is what this document exists to prevent.
+   The secondary reports that 23 of 190 surviving token-contexts (12%) would also be stripped by a
+   stricter rule. It never substitutes for the primary. This follows v2's precedent: post-hoc
+   re-scoring is reported as a walled-off secondary and never overwrites.
+3. **Behavioural counters: apostrophes normalised.** All 20 contraction entries used ASCII `'` while
+   Gemma writes U+2019, so none matched on Gemma and all matched on Qwen — the cross-model
+   contraction comparison was measuring character encoding. Gemma moves from 0.03 to 1.80 per 100
+   words; Qwen is unchanged. A post-data fix to a broken instrument on a measure that gates nothing
+   (§7), disclosed rather than silent.
+
+**One data-integrity defect, fixed:** pandas read the token `None` — a real Gemma vocabulary entry,
+id 9336 — as `NaN`, because its default missing-value list contains real English strings. §5a is a
+set difference over token strings, so a `NaN` would have corrupted a comparison rather than
+announcing itself. `analyze_run.py` now reads with `keep_default_na=False`, and
+`test_analysis_logic.py` carries the regression: of ten NA-like test tokens, a naive read silently
+nulls eight. The synthetic-data exercise missed this because the invented vocabulary contained no
+NA-like strings.
+
+**Verifications performed by hand before trusting the sweep**, prompted by external review:
+
+- **Persistence** recomputed layer by layer on the longest reported run (`iterative`,
+  `evaluator_implied`, Gemma t1/c_noun): ranks 15, 8, 19, 5, 8, 7, 7, 2, 5, 7, 10, 14 across layers
+  16–27 against baselines at 95–196 or absent. Matches the script exactly.
+- **`|E*|` completeness.** It is exact, and for a structural reason rather than because 262k ranks
+  are stored: a token can only enter `E` via an eval cell's top-20 and only be disqualified by a
+  baseline rank ≤50, both fully inside the saved top-200. No qualifying token can hide below the cut.
+  The expletive probe is separately full-vector — 682,248 rows carrying ranks to 262,006.
+- **Echo set** audited against what actually surfaced; the stem and cross-script holes were found
+  this way and are recorded above.
+
+**Claim-scoping adopted post-data, restricting rather than extending what may be said:** cross-model
+reading rests on the `cue` position only. `env.json` shows `answer_start` is `"
+"` on Gemma and
+`"
+
+"` inside the empty non-thinking block on Qwen — the position gate proves each is correctly
+located, not that they are the same kind of object. Cross-model comparison at `answer_start` is
+suggestive only.

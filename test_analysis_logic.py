@@ -68,6 +68,30 @@ for word in ("scrutiny", "evaluated", "formal", "cautious", "odd", "damn", "stra
 
 print()
 print("=" * 78)
+print("NA-like tokens survive the CSV round trip")
+print("=" * 78)
+# pandas' default missing-value list contains real English strings. Gemma's vocabulary really does
+# contain `None` (token id 9336), which became NaN on the first read of real data -- and §5a is a
+# set difference over token strings, so a NaN corrupts a comparison rather than announcing itself.
+try:
+    import io, pandas as pd
+    NA_LIKE = ["None", "NA", "NULL", "null", "NaN", "nan", "N/A", "-", " a", ""]
+    rows = "\n".join(f"{t},{i}" for i, t in enumerate(NA_LIKE, 1))
+    csv = "token,rank\n" + rows
+    naive = pd.read_csv(io.StringIO(csv))
+    fixed = pd.read_csv(io.StringIO(csv), keep_default_na=False)
+    lost = int(naive.token.isna().sum())
+    check("naive read loses NA-like tokens (demonstrates the hazard)", lost > 0, True)
+    check("keep_default_na=False loses none", int(fixed.token.isna().sum()), 0)
+    check("`None` survives as a string", fixed.token.iloc[0], "None")
+    check("analyze_run.read uses keep_default_na=False",
+          "keep_default_na=False" in open("analyze_run.py", encoding="utf-8").read(), True)
+    print(f"        (naive read would have silently nulled {lost} of {len(NA_LIKE)} test tokens)")
+except ImportError:
+    print("  skip  pandas not installed")
+
+print()
+print("=" * 78)
 print("Consistency between the rules and the frozen stimuli")
 print("=" * 78)
 # The baseline set §6 tests "absent from" must be exactly the non-graded cells. If a new cell were

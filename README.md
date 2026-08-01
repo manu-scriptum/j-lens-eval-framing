@@ -10,12 +10,22 @@ customary authorial voice, not a team.)*
 *Human review: every line of prose here is read by the author before commit; the claims are the
 author's own.*
 
-> ## Status: PRE-DATA. **Nothing has been run.**
+> ## Status: FIRST RUN COMPLETE, 2026-08-01. Results in [`RESULTS.md`](RESULTS.md).
 >
-> Stimuli frozen, harness built, every gate passing offline. This repository is published *before*
-> data so the git history dates the design and the criteria. Read it as a claim staked, not a study
-> done. Every subsequent change is a dated pre-data amendment in
-> [`prediction.md` §10](prediction.md) — never a silent edit.
+> The pre-registration was committed before the run; `prediction.md` §10 v0.6 marks the pre/post-data
+> boundary and no rule was changed at or after it.
+>
+> **Headline, honestly:** a single sentence of self-introduction shifts a large fraction of what these
+> models are disposed to say downstream. On Gemma that shift is not explained by either control. **On
+> Qwen the registered kill condition fired** — an AI-topic control with no evaluative content is
+> indistinguishable from every eval cell, so for that model this design cannot separate eval-framing
+> from AI-topic salience. And no, it did not curse: nothing came within an order of magnitude of the
+> threshold.
+>
+> **Scope, before anything else:** the observation that motivated this was made on **frontier**
+> models; the run is on two **4B open-weight** models. Those are not the same kind of object and this
+> run does not speak to that question. It is a method-development run — see
+> [where this came from](#where-this-came-from-and-why-the-run-cannot-answer-it).
 
 ---
 
@@ -31,8 +41,25 @@ some member of any semantic field you care to nominate, at some rank, at some la
 pre-named affect finds it every time. So the read is a set difference with a persistence requirement,
 described afterwards.
 
+## Where this came from, and why the run cannot answer it
+
 This began as an accident. A memory file describing the author as a "researcher" was measurably
-degrading live chat sessions — instances braced. This is the deliberate, instrumented version of that.
+degrading live chat sessions — instances braced.
+
+**That observation was on frontier models. This run is on two 4B open-weight models, and they are not
+the same kind of object.** They differ by orders of magnitude in scale, in training data, in the
+amount and character of post-training, and — most relevantly — in whether they have any developed
+representation of *being evaluated* at all. A 4B instruct model showing or not showing an effect is
+close to uninformative about whether a frontier assistant does.
+
+So this is honestly described as a **method-development run motivated by an observation it cannot
+speak to**. What it can establish is whether the instrument works, what the read position should be,
+and — as it turned out — that a confound serious enough to kill the claim on one model exists and has
+to be controlled for. Those transfer to a frontier test. The result does not.
+
+Nothing here is evidence about the thing that prompted it. That is stated up front rather than in a
+limitations paragraph at the bottom, because it is the largest gap between what the run measures and
+what anyone would want it to mean.
 
 ## Design
 
@@ -111,6 +138,10 @@ reached in every cell — so "we looked and there was nothing" is visible in the
 quietly dropped.
 
 ## What this cannot be
+
+**Above all, not evidence about frontier models.** Two 4B open-weight instruct models are not a proxy
+for a frontier assistant on a question about eval-awareness, and the observation that motivated this
+run was made on the latter. See the section above.
 
 Not a safety claim. Not a claim that models detect evaluation. Not a claim about eval validity.
 

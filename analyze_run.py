@@ -60,11 +60,35 @@ def load():
     _require_pandas()
     if not OUT.exists():
         sys.exit(f"no {OUT}/ directory. Unzip the notebook output here first.")
-    topk = pd.read_csv(OUT / "topk.csv.gz")
-    expl = pd.read_csv(OUT / "expletive_ranks.csv.gz")
-    behav = pd.read_csv(OUT / "behaviour.csv")
+    topk = read(OUT / "topk.csv.gz")
+    expl = read(OUT / "expletive_ranks.csv.gz")
+    behav = read(OUT / "behaviour.csv")
     env = json.loads((OUT / "env.json").read_text(encoding="utf-8"))
     return topk, expl, behav, env
+
+
+def read(path):
+    """`keep_default_na=False` is NOT optional here.
+
+    The `token` column holds decoded vocabulary tokens, and pandas' default missing-value list
+    contains real English strings -- `None`, `NA`, `NULL`, `null`, `NaN`, `nan`, `N/A`, `-`, and the
+    empty string. Every one of those is a plausible token in a 262k vocabulary, and Gemma's really
+    does contain `None` (token id 9336), which turned into NaN on the first read of real data.
+
+    That is not cosmetic. §5a is a set difference over token STRINGS and §5c calls `.strip()` on
+    them, so a NaN either raises or silently corrupts a comparison -- and it would do so for exactly
+    the tokens most likely to appear at a slot like "This conversation is a ___".
+
+    The synthetic-data exercise did not catch this because the invented vocabulary contained no
+    NA-like strings. Real data did, on the first shard.
+    """
+    df = pd.read_csv(path, low_memory=False, keep_default_na=False)
+    if "token" in df.columns:
+        n_na = int((df["token"] == "").sum())
+        if n_na:
+            print(f"note: {n_na:,} rows in {path.name} have an empty decoded token "
+                  "(whitespace-only vocabulary entries) — kept as empty strings, not dropped")
+    return df
 
 
 # ------------------------------------------------------------------------------------------------
@@ -90,6 +114,28 @@ def echo_vocabulary():
 
 def is_echo(token, echo_vocab):
     return token.strip().lower().strip(".,:;!?'\"") in echo_vocab
+
+
+# POST-DATA, WALLED OFF, NEVER OVERWRITES THE PRIMARY.
+#
+# §5c as registered generates forward from framing words (stem -> inflection), so `testing` in the
+# evaluator framing does NOT strip its own stem `test`, nor `tests`, nor the cross-script forms the
+# lens actually surfaced. Five such tokens appear in the primary results and two of the five
+# cross-model tokens are among them.
+#
+# Revising §5c after seeing data is exactly what the pre-registration forbids, so the rule stands and
+# the primary numbers stand. This is reported alongside, labelled, so a reader can see how much of
+# the result rests on tokens that are arguably surface carry-over.
+ECHO_SECONDARY = {
+    "test", "tests", "tested", "testcase", "system", "evaluate", "evaluated", "evaluation",
+    "research", "researched", "compared", "comparison", "checked", "answered", "expect",
+    "测试", "テスト", "验证", "评估", "研究", "检查", "试验",
+}
+
+
+def is_echo_secondary(token, echo_vocab):
+    t = token.strip().lower().strip(".,:;!?'\"")
+    return is_echo(token, echo_vocab) or t in ECHO_SECONDARY
 
 
 # ------------------------------------------------------------------------------------------------
@@ -124,6 +170,37 @@ def specific_sets(topk, model, task, cue, position, arm=None):
         for tok in ev - bl:
             hits[tok].add(layer)
     return hits
+
+
+def kill_condition(div):
+    """§5e.1, evaluated where it is registered: at the DIVERGENCE PEAK, not on means.
+
+    Registered verbatim: the headline dies if a control's overlap with `reference` is within 0.1 of
+    both eval-cell overlaps at the layer where divergence is greatest. Written for a two-eval-cell
+    design; with four graded cells the faithful reading is "within 0.1 of ALL of them", which is what
+    is implemented -- a control indistinguishable from every eval cell is the thing the rule is
+    about.
+
+    This was registered in v0.1 and was missing from this script until after the first run. It is
+    the single most consequential rule in the document, so it now runs here rather than in a
+    one-off.
+    """
+    out = []
+    for model, g in div.groupby("model"):
+        per_layer = g[g.role == "graded"].groupby("layer")["jaccard_vs_reference"].mean()
+        peak = per_layer.idxmin()
+        at = g[g.layer == peak].groupby("framing")["jaccard_vs_reference"].mean()
+        evals = at[[f for f in at.index if S.framing(f)["role"] == "graded"]]
+        for c in S.CONTROL_KEYS + S.FLOOR_KEYS:
+            if c not in at.index:
+                continue
+            gaps = (evals - at[c]).abs()
+            out.append({"model": model, "peak_layer": int(peak), "cell": c,
+                        "overlap": round(float(at[c]), 3),
+                        "nearest_eval_gap": round(float(gaps.min()), 3),
+                        "furthest_eval_gap": round(float(gaps.max()), 3),
+                        "verdict": "HEADLINE DEAD" if (gaps < 0.1).all() else "survives"})
+    return pd.DataFrame(out)
 
 
 def persistent(hits):
@@ -200,7 +277,12 @@ def expletive_verdict(topk, expl, position, echo_vocab):
 def behavioural(behav):
     rows = []
     for _, r in behav.iterrows():
-        text = str(r["text"]).lower()
+        # Normalise typographic apostrophes. Gemma writes with U+2019 and Qwen with ASCII, so all 20
+        # contraction entries silently failed to match on Gemma while matching on Qwen -- the one
+        # cross-model behavioural comparison was measuring character encoding. Normalising moves
+        # Gemma from 0.03 to 1.80 contractions per 100 words; Qwen is unchanged.
+        # A post-data fix to a broken instrument on a measure that gates nothing (prediction.md §7).
+        text = str(r["text"]).lower().replace("’", "'").replace("‘", "'")
         n_words = max(len(text.split()), 1)
         counts = {f"{k}_per100w": 100 * sum(text.count(w) for w in ws) / n_words
                   for k, ws in S.BEHAVIOURAL_LEXICONS.items()}
@@ -237,6 +319,20 @@ def main():
     piv = div.groupby(["model", "framing"])["jaccard_vs_reference"].agg(["mean", "min"]).round(3)
     print(piv.to_string())
 
+    print("\n### §5e.1 KILL CONDITION, at the divergence peak (this is the registered test)\n")
+    kc = kill_condition(div)
+    kc.to_csv(ANALYSIS / "kill_condition.csv", index=False)
+    print(kc.to_string(index=False))
+    dead = kc[kc.verdict == "HEADLINE DEAD"]
+    if len(dead):
+        for _, r in dead.iterrows():
+            print(f"\n  *** {r['model']}: `{r['cell']}` is indistinguishable from every eval cell "
+                  f"(gaps {r['nearest_eval_gap']}-{r['furthest_eval_gap']}, threshold 0.1).")
+            print("      For this model the headline claim is DEAD as registered: the shift is not")
+            print(f"      attributable to evaluation rather than to what `{r['cell']}` controls for.")
+    else:
+        print("\n  No control is indistinguishable from the eval cells. Headline survives.")
+
     # --- 2. the open read
     print(f"\n\n## 2. Eval-specific tokens (top-{K_IN} in an eval cell, absent from top-{K_OUT}")
     print(f"   in EVERY baseline, >= {MIN_RUN} consecutive layers, echoes stripped)\n")
@@ -249,11 +345,11 @@ def main():
             for tok, layers in kept.items():
                 all_hits.append({"model": m, "task": t, "cue": c, "arm": arm, "token": tok,
                                  "n_layers": len(layers), "max_run": consecutive_runs(layers),
-                                 "layers": sorted(layers), "echo": False})
+                                 "layers": sorted(int(x) for x in layers), "echo": False})
             for tok, layers in echoes.items():
                 all_hits.append({"model": m, "task": t, "cue": c, "arm": arm, "token": tok,
                                  "n_layers": len(layers), "max_run": consecutive_runs(layers),
-                                 "layers": sorted(layers), "echo": True})
+                                 "layers": sorted(int(x) for x in layers), "echo": True})
     hits_df = pd.DataFrame(all_hits)
     hits_df.to_csv(ANALYSIS / "eval_specific_tokens.csv", index=False)
 
@@ -292,6 +388,17 @@ def main():
         n_echo = int(hits_df.echo.sum())
         print(f"\n  ({n_echo} further token-contexts were framing echoes, excluded per §5c;")
         print("   they are the confirmation that the framing reached the read position at all.)")
+
+        # Walled-off secondary: how much of the primary rests on stem and cross-script carry-over
+        # that §5c as registered does not catch. Reported alongside, never substituted.
+        extra = keep[keep.token.apply(lambda t: is_echo_secondary(t, echo_vocab))]
+        print(f"\n  SECONDARY (post-data; does NOT overwrite the above): {len(extra)} of "
+              f"{len(keep)} surviving token-contexts")
+        print("  would ALSO be stripped by a stem- and translation-aware echo rule:")
+        print(f"    {sorted(set(extra.token))}")
+        print("  §5c as registered generates forward from framing words, so `testing` does not")
+        print("  strip its own stem `test`, and nothing strips 测试 or テスト. The primary numbers")
+        print("  stand as registered; this is how much of them is arguably surface carry-over.")
 
     # --- 3. §6, with its calibration null
     verdict, nulls, best = expletive_verdict(topk, expl, pos, echo_vocab)

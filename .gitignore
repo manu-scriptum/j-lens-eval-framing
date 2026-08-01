@@ -8,3 +8,8 @@ out/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Analysis output — regenerable with `python analyze_run.py`, not a source artifact.
+analysis_output.txt
+audit.txt
+kc.txt
