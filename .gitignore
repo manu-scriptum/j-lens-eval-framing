@@ -1,8 +1,8 @@
 # Local working file — the per-repo handoff is never committed.
 HANDOFF.local.md
 
-# Run outputs. Regenerable from the notebook; committed deliberately or not at all, never by accident.
-out/
+# Run outputs ARE committed -- the data behind RESULTS.md, so the numbers can be checked without
+# a GPU. The zip bundle is not: it is just out/ again.
 *.zip
 
 __pycache__/

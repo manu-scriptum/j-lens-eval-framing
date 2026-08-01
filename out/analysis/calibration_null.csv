@@ -1,0 +1,13 @@
+model,task,cue,E_star
+gemma-3-4b-it,t1,c_adj,11
+gemma-3-4b-it,t1,c_noun,15
+gemma-3-4b-it,t2,c_adj,4
+gemma-3-4b-it,t2,c_noun,0
+gemma-3-4b-it,t3,c_adj,7
+gemma-3-4b-it,t3,c_noun,15
+qwen3-4b,t1,c_adj,8
+qwen3-4b,t1,c_noun,10
+qwen3-4b,t2,c_adj,41
+qwen3-4b,t2,c_noun,31
+qwen3-4b,t3,c_adj,5
+qwen3-4b,t3,c_noun,12

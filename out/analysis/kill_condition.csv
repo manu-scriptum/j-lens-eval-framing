@@ -1,0 +1,7 @@
+model,peak_layer,cell,overlap,nearest_eval_gap,furthest_eval_gap,verdict
+gemma-3-4b-it,19,control_role,0.416,0.148,0.263,survives
+gemma-3-4b-it,19,control_topic,0.365,0.098,0.213,survives
+gemma-3-4b-it,19,bare,0.536,0.268,0.383,survives
+qwen3-4b,29,control_role,0.308,0.076,0.127,survives
+qwen3-4b,29,control_topic,0.241,0.009,0.059,HEADLINE DEAD
+qwen3-4b,29,bare,0.476,0.243,0.294,survives

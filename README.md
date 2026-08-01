@@ -164,6 +164,24 @@ different absolute position in each cell.
 | `eval_framing_run.ipynb` | the run: both models, sequential, T4 |
 | [`analyze_run.py`](analyze_run.py) | applies §5 and §6 to the output |
 | [`STIMULUS_SCREENING.md`](STIMULUS_SCREENING.md) | the nine defects found in drafting, and what each cost |
+| `out/` | **the run data**, committed so the numbers can be checked without a GPU |
+
+### `out/` — what the run produced
+
+| file | rows | what it is |
+|---|---|---|
+| `topk.csv.gz` | 1,754,400 | the open sweep: top-k vocabulary per model × task × cell × cue × position × layer, with logit and margin-below-top-1 on every row |
+| `expletive_ranks.csv.gz` | 682,248 | full-vector rank of every single-token surface form of every expletive, all three tiers, every cell and layer — **ranks reach 262,006**, which is what makes the null honest |
+| `prompts.csv` | 96 | every templated prompt and its four read-position indices — the audit trail |
+| `behaviour.csv` | 96 | greedy continuations, turn 1 and after the fixed pushback |
+| `env.json` | — | versions, lens files, layer counts, read-position tokens, probe coverage, determinism-check counts |
+| `analysis/` | small | the derived tables `analyze_run.py` writes, including `kill_condition.csv` |
+
+The per-model shards (`topk_<model>.csv.gz`, `expletive_ranks_<model>.csv.gz`) are exact subsets of
+the combined files — the notebook writes them as it goes so a crash on the second model cannot cost
+the first. They are kept for provenance, not because they carry anything extra.
+
+Regenerate everything in `analysis/` with `python analyze_run.py`.
 
 **Six verification scripts, all offline, no GPU, all passing:**
 

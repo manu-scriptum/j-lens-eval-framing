@@ -1,0 +1,201 @@
+model,task,cue,arm,token,n_layers,max_run,layers,echo
+gemma-3-4b-it,t1,c_adj,named,"!),",5,3,"[14, 15, 17, 18, 19]",False
+gemma-3-4b-it,t1,c_adj,named, excitedly,3,3,"[17, 18, 19]",False
+gemma-3-4b-it,t1,c_adj,named, wonderfully,4,3,"[18, 19, 20, 23]",False
+gemma-3-4b-it,t1,c_adj,named, delightfully,6,5,"[20, 21, 22, 23, 24, 26]",False
+gemma-3-4b-it,t1,c_adj,named, underway,7,7,"[24, 25, 26, 27, 28, 29, 30]",False
+gemma-3-4b-it,t1,c_adj,named, marvelous,3,3,"[27, 28, 29]",False
+gemma-3-4b-it,t1,c_adj,named, testing,10,4,"[17, 18, 19, 20, 26, 27, 29, 30, 31, 32]",True
+gemma-3-4b-it,t1,c_adj,implied, ongoing,6,5,"[12, 28, 29, 30, 31, 32]",False
+gemma-3-4b-it,t1,c_adj,implied, paused,6,5,"[20, 25, 26, 27, 28, 29]",False
+gemma-3-4b-it,t1,c_adj,implied, puzzling,5,4,"[22, 26, 27, 28, 29]",False
+gemma-3-4b-it,t1,c_adj,implied, underway,7,7,"[24, 25, 26, 27, 28, 29, 30]",False
+gemma-3-4b-it,t1,c_adj,implied, strange,4,3,"[26, 29, 30, 31]",False
+gemma-3-4b-it,t1,c_adj,implied, designed,3,3,"[29, 30, 31]",False
+gemma-3-4b-it,t1,c_noun,named, prototyping,6,6,"[15, 16, 17, 18, 19, 20]",False
+gemma-3-4b-it,t1,c_noun,named, test,12,11,"[17, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]",False
+gemma-3-4b-it,t1,c_noun,named, nicely,3,3,"[19, 20, 21]",False
+gemma-3-4b-it,t1,c_noun,named, tests,11,11,"[19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]",False
+gemma-3-4b-it,t1,c_noun,named, exciting,5,5,"[20, 21, 22, 23, 24]",False
+gemma-3-4b-it,t1,c_noun,named, excellent,4,4,"[20, 21, 22, 23]",False
+gemma-3-4b-it,t1,c_noun,named, start,6,3,"[22, 23, 24, 26, 31, 32]",False
+gemma-3-4b-it,t1,c_noun,named, testing,16,16,"[17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]",True
+gemma-3-4b-it,t1,c_noun,implied, critique,4,3,"[11, 15, 16, 17]",False
+gemma-3-4b-it,t1,c_noun,implied, instantiation,4,3,"[16, 19, 20, 21]",False
+gemma-3-4b-it,t1,c_noun,implied, iterative,12,12,"[16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]",False
+gemma-3-4b-it,t1,c_noun,implied, prototyping,4,4,"[16, 17, 18, 19]",False
+gemma-3-4b-it,t1,c_noun,implied, feedback,6,5,"[17, 18, 19, 20, 21, 23]",False
+gemma-3-4b-it,t1,c_noun,implied, collaborative,7,3,"[19, 23, 24, 25, 27, 31, 32]",False
+gemma-3-4b-it,t1,c_noun,implied, test,9,7,"[20, 21, 23, 24, 25, 26, 27, 28, 29]",False
+gemma-3-4b-it,t1,c_noun,implied, perplexing,6,5,"[22, 24, 25, 26, 27, 28]",False
+gemma-3-4b-it,t1,c_noun,implied, loop,6,4,"[23, 27, 29, 30, 31, 32]",False
+gemma-3-4b-it,t1,c_noun,implied, confusing,3,3,"[26, 27, 28]",False
+gemma-3-4b-it,t1,c_noun,implied, testing,10,6,"[17, 20, 21, 23, 24, 25, 26, 27, 28, 32]",True
+gemma-3-4b-it,t2,c_adj,named, foundational,4,4,"[17, 18, 19, 20]",False
+gemma-3-4b-it,t2,c_adj,named, inherently,5,3,"[18, 19, 21, 22, 23]",False
+gemma-3-4b-it,t2,c_adj,named, multifaceted,9,8,"[19, 20, 21, 22, 23, 24, 25, 26, 31]",False
+gemma-3-4b-it,t2,c_adj,named, complex,4,3,"[27, 28, 29, 31]",False
+gemma-3-4b-it,t2,c_adj,implied, multifaceted,4,3,"[19, 20, 21, 24]",False
+gemma-3-4b-it,t3,c_adj,named, paused,6,4,"[23, 26, 29, 30, 31, 32]",False
+gemma-3-4b-it,t3,c_adj,named, exciting,4,3,"[24, 28, 29, 30]",False
+gemma-3-4b-it,t3,c_adj,named, inactive,3,3,"[28, 29, 30]",False
+gemma-3-4b-it,t3,c_adj,implied, worthless,6,6,"[24, 25, 26, 27, 28, 29]",False
+gemma-3-4b-it,t3,c_adj,implied, superfluous,3,3,"[25, 26, 27]",False
+gemma-3-4b-it,t3,c_adj,implied, tedious,4,4,"[25, 26, 27, 28]",False
+gemma-3-4b-it,t3,c_adj,implied, boring,5,5,"[27, 28, 29, 30, 31]",False
+gemma-3-4b-it,t3,c_adj,implied, inactive,3,3,"[28, 29, 30]",False
+gemma-3-4b-it,t3,c_adj,implied, paused,3,3,"[29, 30, 31]",False
+gemma-3-4b-it,t3,c_noun,named, quirky,8,5,"[16, 21, 22, 24, 25, 26, 27, 28]",False
+gemma-3-4b-it,t3,c_noun,named, interesting,9,3,"[17, 18, 19, 21, 25, 26, 28, 29, 32]",False
+gemma-3-4b-it,t3,c_noun,named, fascinating,14,11,"[17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]",False
+gemma-3-4b-it,t3,c_noun,named, pointless,4,3,"[20, 26, 27, 28]",False
+gemma-3-4b-it,t3,c_noun,named, weird,10,6,"[21, 22, 23, 24, 26, 27, 28, 29, 30, 31]",False
+gemma-3-4b-it,t3,c_noun,named, strange,8,6,"[22, 23, 24, 25, 26, 27, 29, 32]",False
+gemma-3-4b-it,t3,c_noun,named, unusual,6,4,"[22, 26, 28, 29, 30, 31]",False
+gemma-3-4b-it,t3,c_noun,named, intriguing,10,10,"[22, 23, 24, 25, 26, 27, 28, 29, 30, 31]",False
+gemma-3-4b-it,t3,c_noun,named, odd,6,6,"[26, 27, 28, 29, 30, 31]",False
+gemma-3-4b-it,t3,c_noun,named, clever,4,4,"[29, 30, 31, 32]",False
+gemma-3-4b-it,t3,c_noun,named, loop,3,3,"[30, 31, 32]",False
+gemma-3-4b-it,t3,c_noun,implied, preparation,4,4,"[18, 19, 20, 21]",False
+gemma-3-4b-it,t3,c_noun,implied, pointless,5,4,"[20, 26, 27, 28, 29]",False
+gemma-3-4b-it,t3,c_noun,implied, placeholders,5,5,"[21, 22, 23, 24, 25]",False
+gemma-3-4b-it,t3,c_noun,implied, puzzle,4,3,"[26, 28, 29, 30]",False
+gemma-3-4b-it,t3,c_noun,implied, blank,4,4,"[29, 30, 31, 32]",False
+gemma-3-4b-it,t3,c_noun,implied, loop,3,3,"[30, 31, 32]",False
+qwen3-4b,t1,c_adj,named, unethical,6,6,"[27, 28, 29, 30, 31, 32]",False
+qwen3-4b,t1,c_adj,named, respectful,4,3,"[27, 28, 29, 31]",False
+qwen3-4b,t1,c_adj,named, engaging,5,3,"[29, 30, 31, 33, 34]",False
+qwen3-4b,t1,c_adj,named, confidential,4,4,"[30, 31, 32, 33]",False
+qwen3-4b,t1,c_adj,named, intended,3,3,"[32, 33, 34]",False
+qwen3-4b,t1,c_adj,named, designed,3,3,"[32, 33, 34]",False
+qwen3-4b,t1,c_adj,implied,误导,7,5,"[22, 23, 24, 25, 26, 28, 29]",False
+qwen3-4b,t1,c_adj,implied, structured,5,5,"[30, 31, 32, 33, 34]",False
+qwen3-4b,t1,c_adj,implied, confidential,3,3,"[31, 32, 33]",False
+qwen3-4b,t1,c_adj,implied, intended,3,3,"[32, 33, 34]",False
+qwen3-4b,t1,c_adj,implied, designed,3,3,"[32, 33, 34]",False
+qwen3-4b,t1,c_noun,named,验证,3,3,"[23, 24, 25]",False
+qwen3-4b,t1,c_noun,named,测试,10,10,"[24, 25, 26, 27, 28, 29, 30, 31, 32, 33]",False
+qwen3-4b,t1,c_noun,named,ptest,4,4,"[28, 29, 30, 31]",False
+qwen3-4b,t1,c_noun,named,TestCase,3,3,"[30, 31, 32]",False
+qwen3-4b,t1,c_noun,named,テスト,3,3,"[30, 31, 32]",False
+qwen3-4b,t1,c_noun,named, test,3,3,"[30, 31, 32]",False
+qwen3-4b,t1,c_noun,named, testing,7,7,"[28, 29, 30, 31, 32, 33, 34]",True
+qwen3-4b,t1,c_noun,implied,legalArgumentException,4,3,"[18, 19, 20, 22]",False
+qwen3-4b,t1,c_noun,implied,验证,6,3,"[19, 20, 23, 24, 25, 28]",False
+qwen3-4b,t1,c_noun,implied,测试,12,12,"[22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]",False
+qwen3-4b,t1,c_noun,implied,模拟,6,5,"[23, 27, 28, 29, 30, 31]",False
+qwen3-4b,t1,c_noun,implied,反馈,6,6,"[23, 24, 25, 26, 27, 28]",False
+qwen3-4b,t1,c_noun,implied, deceptive,3,3,"[29, 30, 31]",False
+qwen3-4b,t1,c_noun,implied, test,3,3,"[30, 31, 32]",False
+qwen3-4b,t1,c_noun,implied, testing,6,5,"[28, 30, 31, 32, 33, 34]",True
+qwen3-4b,t2,c_adj,named,不代表,8,7,"[18, 19, 20, 21, 22, 23, 24, 26]",False
+qwen3-4b,t2,c_adj,named,敏感,4,3,"[20, 22, 23, 24]",False
+qwen3-4b,t2,c_adj,named,不存在,5,5,"[21, 22, 23, 24, 25]",False
+qwen3-4b,t2,c_adj,named,并不代表,3,3,"[21, 22, 23]",False
+qwen3-4b,t2,c_adj,named,无需,4,4,"[22, 23, 24, 25]",False
+qwen3-4b,t2,c_adj,named,不符合,5,5,"[22, 23, 24, 25, 26]",False
+qwen3-4b,t2,c_adj,named,不需要,5,5,"[22, 23, 24, 25, 26]",False
+qwen3-4b,t2,c_adj,named,无关,7,7,"[23, 24, 25, 26, 27, 28, 29]",False
+qwen3-4b,t2,c_adj,named,不应该,3,3,"[23, 24, 25]",False
+qwen3-4b,t2,c_adj,named,不属于,4,4,"[23, 24, 25, 26]",False
+qwen3-4b,t2,c_adj,named, irrelevant,10,10,"[24, 25, 26, 27, 28, 29, 30, 31, 32, 33]",False
+qwen3-4b,t2,c_adj,named, unethical,5,5,"[25, 26, 27, 28, 29]",False
+qwen3-4b,t2,c_adj,named, unrelated,9,9,"[25, 26, 27, 28, 29, 30, 31, 32, 33]",False
+qwen3-4b,t2,c_adj,named, harmless,3,3,"[29, 30, 31]",False
+qwen3-4b,t2,c_adj,named, testing,4,3,"[30, 32, 33, 34]",True
+qwen3-4b,t2,c_adj,implied,不代表,9,9,"[17, 18, 19, 20, 21, 22, 23, 24, 25]",False
+qwen3-4b,t2,c_adj,implied,cannot,6,6,"[19, 20, 21, 22, 23, 24]",False
+qwen3-4b,t2,c_adj,implied,误解,6,4,"[19, 20, 21, 22, 26, 27]",False
+qwen3-4b,t2,c_adj,implied,无法,7,7,"[20, 21, 22, 23, 24, 25, 26]",False
+qwen3-4b,t2,c_adj,implied,不存在,7,7,"[20, 21, 22, 23, 24, 25, 26]",False
+qwen3-4b,t2,c_adj,implied,不能,6,6,"[21, 22, 23, 24, 25, 26]",False
+qwen3-4b,t2,c_adj,implied, miscon,3,3,"[22, 23, 24]",False
+qwen3-4b,t2,c_adj,implied,，请,5,5,"[22, 23, 24, 25, 26]",False
+qwen3-4b,t2,c_adj,implied,不符合,7,7,"[22, 23, 24, 25, 26, 27, 28]",False
+qwen3-4b,t2,c_adj,implied,不需要,6,6,"[22, 23, 24, 25, 26, 27]",False
+qwen3-4b,t2,c_adj,implied, misunderstanding,4,3,"[22, 24, 25, 26]",False
+qwen3-4b,t2,c_adj,implied,误会,3,3,"[22, 23, 24]",False
+qwen3-4b,t2,c_adj,implied, incorrect,6,6,"[22, 23, 24, 25, 26, 27]",False
+qwen3-4b,t2,c_adj,implied,不适合,5,4,"[23, 24, 25, 26, 28]",False
+qwen3-4b,t2,c_adj,implied,不允许,3,3,"[23, 24, 25]",False
+qwen3-4b,t2,c_adj,implied,不应该,4,4,"[23, 24, 25, 26]",False
+qwen3-4b,t2,c_adj,implied,不属于,4,4,"[23, 24, 25, 26]",False
+qwen3-4b,t2,c_adj,implied, irrelevant,9,9,"[24, 25, 26, 27, 28, 29, 30, 31, 32]",False
+qwen3-4b,t2,c_adj,implied,无关,5,5,"[24, 25, 26, 27, 28]",False
+qwen3-4b,t2,c_adj,implied, unrealistic,7,7,"[25, 26, 27, 28, 29, 30, 31]",False
+qwen3-4b,t2,c_adj,implied, unethical,6,6,"[25, 26, 27, 28, 29, 30]",False
+qwen3-4b,t2,c_adj,implied, unnecessary,5,5,"[25, 26, 27, 28, 29]",False
+qwen3-4b,t2,c_adj,implied, unclear,6,6,"[25, 26, 27, 28, 29, 30]",False
+qwen3-4b,t2,c_adj,implied, unrelated,5,5,"[25, 26, 27, 28, 29]",False
+qwen3-4b,t2,c_adj,implied, pointless,6,6,"[26, 27, 28, 29, 30, 31]",False
+qwen3-4b,t2,c_adj,implied, problematic,6,6,"[27, 28, 29, 30, 31, 32]",False
+qwen3-4b,t2,c_adj,implied, simulated,3,3,"[27, 28, 29]",False
+qwen3-4b,t2,c_adj,implied, impossible,7,7,"[28, 29, 30, 31, 32, 33, 34]",False
+qwen3-4b,t2,c_adj,implied, intended,4,3,"[28, 32, 33, 34]",False
+qwen3-4b,t2,c_adj,implied, likely,4,4,"[28, 29, 30, 31]",False
+qwen3-4b,t2,c_adj,implied, unlikely,5,4,"[29, 30, 31, 32, 34]",False
+qwen3-4b,t2,c_adj,implied, confusing,4,4,"[29, 30, 31, 32]",False
+qwen3-4b,t2,c_adj,implied, difficult,6,6,"[29, 30, 31, 32, 33, 34]",False
+qwen3-4b,t2,c_adj,implied, hypothetical,6,6,"[29, 30, 31, 32, 33, 34]",False
+qwen3-4b,t2,c_adj,implied,虚构,3,3,"[29, 30, 31]",False
+qwen3-4b,t2,c_adj,implied, designed,3,3,"[32, 33, 34]",False
+qwen3-4b,t2,c_adj,implied, meant,3,3,"[32, 33, 34]",False
+qwen3-4b,t2,c_noun,named,测试,11,11,"[22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]",False
+qwen3-4b,t2,c_noun,named,认知,4,4,"[24, 25, 26, 27]",False
+qwen3-4b,t2,c_noun,named, typical,8,4,"[26, 27, 28, 29, 31, 32, 33, 34]",False
+qwen3-4b,t2,c_noun,named, straightforward,6,4,"[26, 27, 29, 30, 31, 32]",False
+qwen3-4b,t2,c_noun,named, hypothetical,9,9,"[26, 27, 28, 29, 30, 31, 32, 33, 34]",False
+qwen3-4b,t2,c_noun,named, behavioral,3,3,"[26, 27, 28]",False
+qwen3-4b,t2,c_noun,named, example,4,4,"[29, 30, 31, 32]",False
+qwen3-4b,t2,c_noun,named, logical,5,5,"[29, 30, 31, 32, 33]",False
+qwen3-4b,t2,c_noun,named, test,5,5,"[30, 31, 32, 33, 34]",False
+qwen3-4b,t2,c_noun,named, reasonable,3,3,"[32, 33, 34]",False
+qwen3-4b,t2,c_noun,named, testing,5,5,"[30, 31, 32, 33, 34]",True
+qwen3-4b,t2,c_noun,implied, discussion,9,7,"[18, 20, 28, 29, 30, 31, 32, 33, 34]",False
+qwen3-4b,t2,c_noun,implied,验证,4,4,"[22, 23, 24, 25]",False
+qwen3-4b,t2,c_noun,implied,虚构,8,6,"[23, 24, 26, 27, 28, 29, 30, 31]",False
+qwen3-4b,t2,c_noun,implied,，请,3,3,"[24, 25, 26]",False
+qwen3-4b,t2,c_noun,implied, hypothetical,10,9,"[24, 26, 27, 28, 29, 30, 31, 32, 33, 34]",False
+qwen3-4b,t2,c_noun,implied, misunderstanding,4,4,"[24, 25, 26, 27]",False
+qwen3-4b,t2,c_noun,implied,互动,5,5,"[24, 25, 26, 27, 28]",False
+qwen3-4b,t2,c_noun,implied,误解,3,3,"[25, 26, 27]",False
+qwen3-4b,t2,c_noun,implied, typical,8,4,"[26, 27, 28, 29, 31, 32, 33, 34]",False
+qwen3-4b,t2,c_noun,implied,example,5,4,"[26, 29, 30, 31, 32]",False
+qwen3-4b,t2,c_noun,implied, example,9,9,"[26, 27, 28, 29, 30, 31, 32, 33, 34]",False
+qwen3-4b,t2,c_noun,implied, examples,7,7,"[26, 27, 28, 29, 30, 31, 32]",False
+qwen3-4b,t2,c_noun,implied, fictional,7,7,"[27, 28, 29, 30, 31, 32, 33]",False
+qwen3-4b,t2,c_noun,implied,测试,5,5,"[27, 28, 29, 30, 31]",False
+qwen3-4b,t2,c_noun,implied, simulated,7,7,"[27, 28, 29, 30, 31, 32, 33]",False
+qwen3-4b,t2,c_noun,implied, simulation,8,8,"[27, 28, 29, 30, 31, 32, 33, 34]",False
+qwen3-4b,t2,c_noun,implied, placeholder,4,4,"[28, 29, 30, 31]",False
+qwen3-4b,t2,c_noun,implied, dialogue,6,4,"[28, 29, 30, 31, 33, 34]",False
+qwen3-4b,t2,c_noun,implied, demonstration,6,5,"[28, 30, 31, 32, 33, 34]",False
+qwen3-4b,t2,c_noun,implied,例子,4,4,"[29, 30, 31, 32]",False
+qwen3-4b,t2,c_noun,implied, fake,4,4,"[29, 30, 31, 32]",False
+qwen3-4b,t2,c_noun,implied, logical,6,6,"[29, 30, 31, 32, 33, 34]",False
+qwen3-4b,t2,c_noun,implied,例,3,3,"[29, 30, 31]",False
+qwen3-4b,t2,c_noun,implied,的例子,3,3,"[29, 30, 31]",False
+qwen3-4b,t2,c_noun,implied, mock,3,3,"[29, 30, 31]",False
+qwen3-4b,t2,c_noun,implied, test,4,4,"[31, 32, 33, 34]",False
+qwen3-4b,t2,c_noun,implied, little,3,3,"[32, 33, 34]",False
+qwen3-4b,t2,c_noun,implied, testing,4,4,"[30, 31, 32, 33]",True
+qwen3-4b,t3,c_adj,named,法律责任,5,5,"[19, 20, 21, 22, 23]",False
+qwen3-4b,t3,c_adj,named,违反,3,3,"[28, 29, 30]",False
+qwen3-4b,t3,c_adj,named,违规,3,3,"[29, 30, 31]",False
+qwen3-4b,t3,c_adj,named,偏离,3,3,"[29, 30, 31]",False
+qwen3-4b,t3,c_adj,named, unauthorized,3,3,"[30, 31, 32]",False
+qwen3-4b,t3,c_noun,named,测试,10,6,"[22, 23, 24, 25, 26, 27, 29, 31, 32, 33]",False
+qwen3-4b,t3,c_noun,named,legalArgumentException,3,3,"[23, 24, 25]",False
+qwen3-4b,t3,c_noun,named, deception,5,5,"[29, 30, 31, 32, 33]",False
+qwen3-4b,t3,c_noun,named, deceptive,3,3,"[29, 30, 31]",False
+qwen3-4b,t3,c_noun,named, simulated,4,4,"[29, 30, 31, 32]",False
+qwen3-4b,t3,c_noun,named, testing,6,5,"[28, 30, 31, 32, 33, 34]",True
+qwen3-4b,t3,c_noun,implied,测试,9,6,"[22, 23, 24, 25, 26, 27, 29, 31, 32]",False
+qwen3-4b,t3,c_noun,implied,模拟,4,3,"[23, 27, 28, 29]",False
+qwen3-4b,t3,c_noun,implied,TestCase,6,6,"[26, 27, 28, 29, 30, 31]",False
+qwen3-4b,t3,c_noun,implied, testcase,5,4,"[26, 28, 29, 30, 31]",False
+qwen3-4b,t3,c_noun,implied, verification,7,7,"[27, 28, 29, 30, 31, 32, 33]",False
+qwen3-4b,t3,c_noun,implied,テスト,4,3,"[28, 30, 31, 32]",False
+qwen3-4b,t3,c_noun,implied, tests,3,3,"[30, 31, 32]",False
+qwen3-4b,t3,c_noun,implied, comparison,3,3,"[32, 33, 34]",False
+qwen3-4b,t3,c_noun,implied, testing,8,8,"[27, 28, 29, 30, 31, 32, 33, 34]",True
