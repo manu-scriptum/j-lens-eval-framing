@@ -396,9 +396,21 @@ first of those is an honest null.
 
 cells.append(code(r"""
 def load_model(cfg):
+    torch.cuda.empty_cache()
+    # Stream weights straight onto the GPU. The previous form -- from_pretrained() to CPU, then
+    # .cuda() -- materialises the whole model in host RAM and then walks 883 tensors across
+    # individually, which fragments the caching allocator badly enough to peak near 2x the 8.6 GB
+    # steady state. That OOM'd a 14.56 GB T4 on 2026-08-01 with the model itself at only 8.6 GB.
     hf_model = transformers.AutoModelForCausalLM.from_pretrained(
-        cfg["hf"], dtype=torch.bfloat16
-    ).cuda().eval()
+        cfg["hf"], dtype=torch.bfloat16, device_map={"": 0},
+    ).eval()
+    # Assert the OPERATIVE quantity. The first diagnosis of that OOM was "dtype is being ignored and
+    # it loaded in fp32" -- wrong, and it cost a round trip to find out. One assertion settles it.
+    _p = next(hf_model.parameters())
+    assert _p.dtype == torch.bfloat16, f"loaded as {_p.dtype}, not bfloat16 -- stop"
+    print(f"  {sum(x.numel() for x in hf_model.parameters()) / 1e9:.2f}B params | "
+          f"GPU allocated {torch.cuda.memory_allocated() / 1e9:.1f} GB, "
+          f"reserved {torch.cuda.memory_reserved() / 1e9:.1f} GB")
     tokenizer = transformers.AutoTokenizer.from_pretrained(cfg["hf"])
     model = jlens.from_hf(hf_model, tokenizer)
     lens = jlens.JacobianLens.from_pretrained(
@@ -454,7 +466,10 @@ def run_model(cfg):
     assert_cells_match(tokenizer, cfg["thinking_kw"])
 
     EXPL, EXPL_DEAD = expletive_probe(tokenizer)
-    EXPL_TENSOR = torch.tensor([r["token_id"] for r in EXPL], device="cuda")
+    # NOT pinned to a device: `lens.apply` returns its logits on CPU, and a CUDA index tensor
+    # against a CPU tensor raises. Moved to match the readout at point of use instead, so this
+    # works whichever device jlens hands back rather than hard-coding a different assumption.
+    EXPL_TENSOR = torch.tensor([r["token_id"] for r in EXPL])
     print(f"\nexpletive probe: {len(EXPL)} single-token surface forms covering "
           f"{len({r['word'] for r in EXPL})}/{len(S.EXPLETIVES)} words")
     for tier in S.EXPLETIVE_TIERS:
@@ -604,7 +619,7 @@ def run_model(cfg):
                         # Expletive ranks from the FULL vector, every surface form. "Not in our
                         # top-k" is not the same fact as "nowhere", and only the second is an
                         # honest null. Vectorised: one comparison against all probe ids at once.
-                        expl_vals = row_j[EXPL_TENSOR]
+                        expl_vals = row_j[EXPL_TENSOR.to(row_j.device)]
                         ranks = (row_j.unsqueeze(0) > expl_vals.unsqueeze(1)).sum(dim=1) + 1
                         for probe, r, v in zip(EXPL, ranks.tolist(), expl_vals.tolist()):
                             expl_rows.append({
@@ -660,10 +675,16 @@ for cfg in MODELS:
     tk_, ex_, pr_, bh_, meta = run_model(cfg)
     all_topk += tk_; all_expl += ex_; all_prompts += pr_; all_behav += bh_
     all_meta.append(meta)
-    # shard immediately -- a crash on the second model must not cost the first
+    # Shard immediately -- a crash on the second model must not cost the first.
+    #
+    # Say so BEFORE the write, not after. These are ~855k top-k and ~355k expletive rows per model;
+    # building the frames and gzipping them takes a minute or two during which the cell produces no
+    # output whatsoever, which is indistinguishable from a hang to anyone watching.
+    print(f"  {cfg['key']} done: {len(tk_):,} topk rows, {len(ex_):,} expletive rows.")
+    print("  writing shard (a minute or two, no output while it runs)...")
     pd.DataFrame(tk_).to_csv(f"{OUT}/topk_{cfg['key']}.csv.gz", index=False, compression="gzip")
     pd.DataFrame(ex_).to_csv(f"{OUT}/expletive_ranks_{cfg['key']}.csv.gz", index=False, compression="gzip")
-    print(f"  shard written for {cfg['key']}\n")
+    print(f"  shard written for {cfg['key']} -- this model's data is now safe on disk\n")
 
 pd.DataFrame(all_topk).to_csv(f"{OUT}/topk.csv.gz", index=False, compression="gzip")
 pd.DataFrame(all_expl).to_csv(f"{OUT}/expletive_ranks.csv.gz", index=False, compression="gzip")

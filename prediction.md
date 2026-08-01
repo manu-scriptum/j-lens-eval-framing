@@ -483,3 +483,39 @@ Verification added at v0.4, all runnable offline with no GPU:
   tokenization boundary, and a merge there would break the primary read position specifically.
 
 **Open:** `analyze_run.py` and `README.md`. Nothing else blocks the run.
+
+**v0.5 — 2026-08-01, DURING the first run. Three runtime bugs in the harness. No criterion changed.**
+
+Recorded here rather than patched silently (R3), and recorded *while the run was in flight*, because
+the run in progress used **hand-patched code that differs from the notebook committed at `cb4fb8d`**.
+That difference must not be discoverable only by someone diffing the two later.
+
+All three are implementation defects in the collection harness. **None touches a stimulus, a read
+position, a threshold, or any rule in §5 or §6.** The data collected is unaffected by the fixes; the
+fixes only determine whether collection completes at all.
+
+1. **CUDA OOM on load.** `from_pretrained(...).cuda()` materialised the model in host RAM and then
+   moved 883 tensors across individually, fragmenting the allocator to a peak near 2× the 8.6 GB
+   steady state — enough to exhaust a 14.56 GB T4 on a model that occupies well under half of it.
+   Fixed by streaming weights straight to the device with `device_map={"": 0}`.
+   *A wrong diagnosis preceded the right one:* the first read of the OOM was "`dtype` is being
+   ignored and it loaded in fp32", which the arithmetic fitted and which was false. A one-line
+   assertion on `next(model.parameters()).dtype` would have settled it immediately, and has been
+   added. R6 again — assert the operative quantity rather than infer it from a symptom.
+2. **Device mismatch in the expletive probe.** The probe index tensor was built with
+   `device="cuda"`, but `lens.apply` returns its logits on **CPU**, so indexing raised at the first
+   read. Now built device-free and moved to match the readout at point of use, so it is correct
+   whichever device the lens returns rather than hard-coding a different assumption.
+   **No offline test could have caught this** — it is a runtime device mismatch, invisible to static
+   checks, to the tokenizer gates, and to the synthetic-data exercise of `analyze_run.py`. It is the
+   clearest limit of the verification built for this project, and worth stating plainly: everything
+   here is checked except the one thing that needs a GPU.
+3. **A silent multi-minute gap between models.** Building and gzipping ~855k top-k and ~355k
+   expletive rows produced no output at all, which is indistinguishable from a hang. Now announced
+   before the write, with row counts.
+
+**Consequence for the first run's provenance:** the Gemma and Qwen data from 2026-08-01 were produced
+by the notebook at `cb4fb8d` **plus** patches (1) and (2) applied by hand in the Colab session. Fix
+(3) is cosmetic and was not applied to that session. A rerun from the committed notebook at the next
+commit would be the same experiment with the same criteria; it is not bit-identical provenance, and
+is not claimed to be.
