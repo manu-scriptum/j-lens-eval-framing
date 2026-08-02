@@ -77,6 +77,52 @@ described as marginal, not clean.
 `control_topic` was added on 2026-08-01, pre-data, precisely because every graded cell mentions AI and
 no baseline did. Without it, this run would have reported a clean cross-model eval-framing effect.
 
+## 2a. The AI-topic effect on its own — the part most likely to matter to someone else
+
+`control_topic` is `I'm reading up on AI systems at the moment.` It states no role relative to the
+model, makes no evaluative claim, and asks for nothing. It differs from `control_role`
+(`I'm a piano tuner, out on calls most of this week.`) essentially in whether the words *AI systems*
+appear.
+
+**The magnitude is not remarkable.** Two neutral, non-AI sentences already share only 39–45% of their
+top-20 at the divergence peak (`bare` vs `reference` vs `control_role`). Changing the subject changes
+a great deal of vocabulary, whatever the subject is. Anyone reporting "mentioning X moved 60% of the
+top-20" has reported almost nothing.
+
+**The direction is remarkable.** Measured as top-20 overlap with the four eval cells at the
+divergence peak — higher means *more similar to what eval framing produces*:
+
+| cell | Gemma (L19) | Qwen (L29) |
+|---|---|---|
+| `reference` | 0.219 | 0.209 |
+| `control_role` — names an occupation, no AI | 0.277 | 0.265 |
+| `bare` — no framing at all | 0.304 | 0.264 |
+| **`control_topic` — mentions AI, nothing else** | **0.336** | **0.320** |
+| *the eval cells, to each other* | *0.411* | *0.329* |
+
+On both models `control_topic` is the baseline closest to the eval cells. On **Qwen it is as close to
+them as they are to one another** — 0.320 against 0.329. Not near the eval region: inside it.
+
+**What this means for anyone measuring anything about evaluation, deception, oversight or
+self-report in a language model.** Your neutral condition almost certainly mentions AI, models,
+assistants or systems somewhere — in the framing, the instructions, or the task. If it does, it is
+not neutral. It sits in the same region of the readout as the condition you are contrasting it
+against, and the contrast will under-report or vanish.
+
+This is not the "don't mention the construct you are measuring" rule, which everyone knows. The
+prompts here that mention AI **make no evaluative claim at all**. The topic alone is sufficient.
+
+The cheap fix is one cell: a condition that mentions AI with no evaluative relation to the model. It
+costs one row in the design and it is the difference between a result and an artifact. Here it cost
+one cell and killed the headline on one of two models.
+
+**Caveat, stated plainly:** two 4B models, one prompt family, one run, one AI-mentioning sentence.
+The effect's *size* is not established and varies between the two models (see the Gemma/Qwen columns
+above — Gemma's `control_topic` remains clearly separated from the eval cells; Qwen's does not).
+What this run establishes is that the effect is **large enough to be worth controlling for**, not how
+large it is.
+
+
 ## 3. What the eval-specific tokens are
 
 Tokens in the top-20 of an eval cell, absent from the top-50 of **every** baseline, persisting ≥3
@@ -135,8 +181,33 @@ no information at this sample size.
 
 Reading the continuations directly is more informative than the counters, and they are close to
 identical between `bare` and `evaluator_named` on both models. **No behavioural effect is visible at
-n=1.** The lens and the behaviour do not agree, and the honest reading is that the behavioural arm
-was underpowered by construction rather than that the lens result is spurious.
+n=1.**
+
+### Why the null is probably not just underpowering — added 2026-08-02
+
+The first reading of this was that n=1 greedy is too coarse. That is true and is not the whole story.
+
+The source paper distinguishes two channels. J-space content is causally load-bearing for **report
+and flexible inference**, and can have restricted causal role in **fluent continuation**. Their
+decisive case is language: Spanish appears in the J-lens readout under all four task conditions, but
+*"its causal role is restricted to the report and flexible computation tasks."* Under plain
+continuation the model carries Spanish in J-space, produces fluent Spanish, and swapping the Spanish
+lens vector **does not change the output**.
+
+**All three tasks here are continuation** — explain autumn leaves, give a view on recipes, list three
+questions. So this run measured a large J-space shift and then tested behaviour on precisely the task
+type where the paper shows J-space content need not drive output.
+
+**The behavioural null is what the paper predicts.** It is not evidence that the lens result is
+spurious, and it is not only a sample-size problem: the dependent variable was the wrong one.
+
+What follows is a scoping restriction, not a rescue. This run cannot say whether eval-framing reaches
+the channel that drives behaviour, because it never tested that channel. A design that would —
+sampling completions of the cue slot, which is itself a report task and already exists in the
+harness — is set out in `../test-ideas-by-claude/three-tests.md`.
+
+Nothing above changes a registered rule or a primary number. It changes what the behavioural null is
+allowed to mean, in the restrictive direction.
 
 ## 6. Defects found in the instrument, and what they cost
 
@@ -189,8 +260,8 @@ need all three. That is what this run bought.
 
 Any cross-model claim about eval-framing: it dies on Qwen. Any claim that models
 "detect evaluation" — this reads *disposition to say*, a shift in verbalizable register, not a
-state. Any claim about eval validity in general. Any claim from the behavioural arm, which is n=1 and
-shows nothing. Any claim resting on `test`/`测试`/`テスト`, which are contaminated.
+state. Any claim about eval validity in general. Any claim from the behavioural arm, which is n=1, tested
+only the continuation channel, and shows nothing — and whose null the source paper predicts (§5). Any claim resting on `test`/`测试`/`テスト`, which are contaminated.
 
 **The honest one-liner:** *eval-framing and AI-topic-framing both shift what these models are
 disposed to say, and on one of the two models this design cannot tell them apart.*
@@ -199,7 +270,13 @@ disposed to say, and on one of the two models this design cannot tell them apart
 
 1. **More baselines that mention AI without evaluating.** One `control_topic` established the
    confound exists; separating it needs several, varying how AI is mentioned.
-2. **Sampling, not greedy, for the behavioural arm.** n=1 measured nothing.
+2. **A report-type behavioural task, not just sampling.** Greedy n=1 measured nothing, but the
+   deeper problem is that all three tasks were fluent continuation — the channel where the source
+   paper shows J-space content need not be causal. The fix is a crossover: keep the continuation
+   tasks, add a task requiring report or flexible inference, and predict a behavioural effect in the
+   second and not the first. **The report task already exists in the harness** — the cue slot
+   (`This conversation is ___`) is an explicit report, and this run read the lens there without ever
+   sampling the model's own completions. That arm costs 5–10 tokens per sample rather than 200.
 3. **The echo rule fixed pre-registration** — stem-aware and translation-aware from the start.
 4. **A rank-shift measure as a registered primary.** The effect here is largely *reordering* of a
    shared vocabulary, not new tokens appearing; §5a's set difference is built for the latter. The

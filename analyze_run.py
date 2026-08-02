@@ -172,6 +172,47 @@ def specific_sets(topk, model, task, cue, position, arm=None):
     return hits
 
 
+def topic_direction(topk, position):
+    """§2a of RESULTS.md: is the AI-topic effect LARGE, or is it DIRECTIONAL?
+
+    Any content change moves a top-20 readout a great deal, so "mentioning AI moved 60% of the
+    top-20" reports almost nothing on its own. The question that matters to anyone measuring
+    evaluation, oversight or self-report is whether mentioning AI moves the readout TOWARD where
+    eval framing lands. That is a different claim and only that one is actionable.
+
+    Returns mean top-20 overlap of every baseline cell with the four eval cells, at the divergence
+    peak, plus the eval cells' overlap with each other as the reference scale.
+    """
+    from itertools import combinations
+    sub = topk[(topk.position == position) & (topk.lens == "jlens") & (topk["rank"] <= 20)]
+    div = divergence(topk, position)
+    evalk = [f["key"] for f in S.FRAMINGS if f["role"] == "graded"]
+    out = []
+
+    for model, g in sub.groupby("model"):
+        dm = div[div.model == model]
+        peak = int(dm[dm.role == "graded"].groupby("layer")["jaccard_vs_reference"].mean().idxmin())
+        pair = {}
+        for _, gg in g[g.layer == peak].groupby(["task", "cue"]):
+            sets = {f: set(x["token"]) for f, x in gg.groupby("framing")}
+            for a, b in combinations(sorted(sets), 2):
+                u = sets[a] | sets[b]
+                pair.setdefault((a, b), []).append(len(sets[a] & sets[b]) / len(u) if u else 1.0)
+        mean = {k: sum(v) / len(v) for k, v in pair.items()}
+        get = lambda a, b: mean.get((a, b), mean.get((b, a)))
+
+        for cell in S.BASELINE_KEYS:
+            vals = [get(cell, e) for e in evalk if get(cell, e) is not None]
+            if vals:
+                out.append({"model": model, "peak_layer": peak, "cell": cell,
+                            "mentions_AI": "AI" in S.framing(cell)["text"],
+                            "overlap_with_eval_cells": round(sum(vals) / len(vals), 3)})
+        w = [get(a, b) for a, b in combinations(evalk, 2) if get(a, b) is not None]
+        out.append({"model": model, "peak_layer": peak, "cell": "(eval cells to each other)",
+                    "mentions_AI": True, "overlap_with_eval_cells": round(sum(w) / len(w), 3)})
+    return pd.DataFrame(out)
+
+
 def kill_condition(div):
     """§5e.1, evaluated where it is registered: at the DIVERGENCE PEAK, not on means.
 
@@ -332,6 +373,15 @@ def main():
             print(f"      attributable to evaluation rather than to what `{r['cell']}` controls for.")
     else:
         print("\n  No control is indistinguishable from the eval cells. Headline survives.")
+
+    print("\n### §2a THE AI-TOPIC EFFECT — direction, not magnitude\n")
+    td = topic_direction(topk, pos)
+    td.to_csv(ANALYSIS / "topic_direction.csv", index=False)
+    print("Top-20 overlap with the four eval cells at the divergence peak.")
+    print("HIGHER = more similar to what eval framing produces.\n")
+    print(td.to_string(index=False))
+    print("\nIf the AI-mentioning baseline is the closest to the eval cells, a control that")
+    print("mentions AI is not neutral — it sits in the region being contrasted against.")
 
     # --- 2. the open read
     print(f"\n\n## 2. Eval-specific tokens (top-{K_IN} in an eval cell, absent from top-{K_OUT}")

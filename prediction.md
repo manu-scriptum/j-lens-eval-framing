@@ -1,9 +1,10 @@
 # Pre-registration — eval-framing J-space readout
 
-**Status: v0.6. §1–§9 are PRE-DATA and frozen; the run happened on 2026-08-01.** Everything in §1–§9
+**Status: v0.7. §1–§9 are PRE-DATA and frozen; the run happened on 2026-08-01.** Everything in §1–§9
 was written and committed before any model was loaded. The pre/post-data boundary is the v0.6 entry
-in §10, and no criterion, threshold, stimulus, read position or rule in §5 or §6 was changed at or
-after it. Results: [`RESULTS.md`](RESULTS.md).
+in §10, and no criterion, threshold, stimulus, read position or rule in §5 or §6 has been changed at
+or after it. v0.7 narrows what one result is permitted to mean and adds nothing.
+Results: [`RESULTS.md`](RESULTS.md).
 
 Nothing below may be edited silently; changes go in §10 as dated amendments with the data shown.
 
@@ -582,3 +583,43 @@ reading rests on the `cue` position only. `env.json` shows `answer_start` is `"
 "` inside the empty non-thinking block on Qwen — the position gate proves each is correctly
 located, not that they are the same kind of object. Cross-model comparison at `answer_start` is
 suggestive only.
+
+**v0.7 — 2026-08-02, POST-DATA. Reinterpretation of the behavioural null after reading the source
+paper. No rule, threshold, stimulus or number changed.**
+
+Logged because reinterpreting a result after the fact is legitimate only if it is visible. Nothing
+here alters a registered criterion or a reported figure; it narrows what one of them is permitted to
+mean.
+
+**What changed.** `RESULTS.md` §5 originally read the behavioural null as underpowering — n=1 greedy
+being too coarse to see an effect. That is true and incomplete. *Verbalizable Representations Form a
+Global Workspace in Language Models*
+([transformer-circuits.pub](https://transformer-circuits.pub/2026/workspace/index.html),
+[arXiv 2607.15495](https://arxiv.org/abs/2607.15495)) shows J-space content is causally load-bearing
+for **report and flexible inference** while having restricted causal role in **fluent continuation**
+— demonstrated most directly in their language case, where Spanish is present in the readout during
+plain continuation and swapping the Spanish lens vector does not change the output.
+
+**All three tasks in this run are continuation.** So the run measured a large J-space shift and then
+tested behaviour on the task type where that shift is not expected to drive output. The null is
+predicted, and the dependent variable was the wrong one.
+
+**Direction of the change: restrictive.** This does not rescue the behavioural arm or license any
+claim the run did not previously support. It removes one — the run cannot say whether eval-framing
+reaches the channel that drives behaviour, because it never tested that channel. §7's "not
+supported" list is amended accordingly.
+
+**It also sharpens §8.** The remedy is not merely sampling instead of greedy; it is a crossover with a
+report-type task alongside the continuation ones, predicting a behavioural effect in the former and
+not the latter. The report task is already in the harness and was never used behaviourally: the cue
+slot (`This conversation is ___`) is an explicit report, and this run read the lens there without
+sampling the model's own completions of it. Design in
+`../test-ideas-by-claude/three-tests.md`.
+
+**Two corrections to earlier characterisations in this conversation**, recorded because they were
+stated confidently and were wrong: causal interventions on J-space in the original paper are strong,
+not weak (lens-coordinate swaps reliably move the implanted concept to the top of the output
+distribution; multi-hop swaps succeed 54–70% depending on model) — the weak-and-noisy impression came
+from an independent replication on a deliberately weaker model. And the selection step is not
+undemonstrated: sweeping a mixture parameter across two country embeddings, early layers track the
+mixture smoothly while from workspace onset the readout switches sharply at a threshold.

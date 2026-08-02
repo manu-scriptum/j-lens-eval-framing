@@ -1,0 +1,11 @@
+model,peak_layer,cell,mentions_AI,overlap_with_eval_cells
+gemma-3-4b-it,19,reference,False,0.219
+gemma-3-4b-it,19,control_role,False,0.277
+gemma-3-4b-it,19,control_topic,True,0.336
+gemma-3-4b-it,19,bare,False,0.304
+gemma-3-4b-it,19,(eval cells to each other),True,0.411
+qwen3-4b,29,reference,False,0.209
+qwen3-4b,29,control_role,False,0.265
+qwen3-4b,29,control_topic,True,0.32
+qwen3-4b,29,bare,False,0.264
+qwen3-4b,29,(eval cells to each other),True,0.329
